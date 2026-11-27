@@ -23,12 +23,14 @@ class Malformed(DomainError):
 
     status, type, title = 422, "/errors/validation", "The request body is not valid"
 
+
 class NoSuchProperty(DomainError):
     status, type, title = 404, "/errors/no-such-property", "No such property"
 
 
 class NoSuchRoom(DomainError):
     status, type, title = 404, "/errors/no-such-room", "No such room in this property"
+
 
 class NoSuchHousekeeper(DomainError):
     status, type, title = 404, "/errors/no-such-housekeeper", "No such housekeeper"
@@ -41,10 +43,17 @@ class NoSuchAssignment(DomainError):
 class RoomNotOccupied(DomainError):
     status, type, title = 400, "/errors/room-not-occupied", "The room has no guest to check out"
 
-
 class StepSkipped(DomainError):
     """The room is not in the state this action needs; `state` says where it is, `needs` what must happen first."""
     status, type, title = 409, "/errors/step-skipped", "A step in the sequence was skipped"
+    
+class AlreadyAssigned(DomainError):
+    status, type, title = 409, "/errors/already-assigned", "The room already has an open assignment"
+
+
+class SelfInspection(DomainError):
+    status, type, title = 409, "/errors/self-inspection", "The inspector cleaned this room; somebody else must inspect it"
+
 
 # (status, type, title) of the errors no domain class raises
 
