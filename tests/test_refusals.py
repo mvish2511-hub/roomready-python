@@ -48,6 +48,7 @@ def test_a_failed_inspection_returns_the_room_to_dirty_and_the_next_assignment_i
     assert r.status_code == 201
     body = r.json()
     assert body["result"] == "fail" and body["state"] == "dirty" and body["cleaned_by"] == "Sunita" and body["inspected_by"] == "Grace"
+    assert body["ready_at"] is None and body["margin_minutes"] is None
     assert room(client, "214")["state"] == "dirty"
     r = assign(client, "214", "HK04")
     assert r.status_code == 201 and r.json()["assignment_id"] == "AS002"
@@ -89,4 +90,4 @@ def test_routes_never_build_error_responses():
         src = path.read_text(encoding="utf-8")
         assert "HTTPException" not in src and "JSONResponse" not in src, path.name
         tree = ast.parse(src)
-        assert not any(isinstance(n, ast.Raise) for n in ast.walk(tree)), f"{path.name} raises inside a route" 
+        assert not any(isinstance(n, ast.Raise) for n in ast.walk(tree)), f"{path.name} raises inside a route"

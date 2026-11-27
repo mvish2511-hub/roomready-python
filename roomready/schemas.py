@@ -65,15 +65,18 @@ class AssignIn(BaseModel):
     room: str = Field(min_length=3, max_length=8)
     housekeeper: str = Field(min_length=3, max_length=8)
 
+
 class AssignOut(BaseModel):
     assignment_id: str
     room: str
     assigned_to: str
     assigned_at: UtcZ
 
+
 class StartOut(BaseModel):
     assignment_id: str
     started_at: UtcZ
+
 
 class FinishOut(BaseModel):
     """This answer's shape: the room's state is not part of it — read the room (it is toinspect)."""
@@ -95,5 +98,6 @@ class InspectOut(BaseModel):
     inspected_by: str
     result: Result
     state: RoomState
-
-
+    ready_at: UtcZ | None = None
+    arrival_at: UtcZ | None = None
+    margin_minutes: int | None = None
